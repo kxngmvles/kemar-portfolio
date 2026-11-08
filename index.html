@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kemar McKenzie Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+/* Layout: a vertical case-study sheet. Each project is a labelled run of stages;
+   media is grouped by format so every grid row keeps one aspect ratio. */
+:root{
+  --bg:#F6F8F9;
+  --surface:#FFFFFF;
+  --ink:#0F1E25;
+  --muted:#5C727C;
+  --line:#DBE4E8;
+  --accent:#0C6E78;
+
+  --font-display:'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1317;
+    --surface:#121E24;
+    --ink:#E7EEF1;
+    --muted:#8EA3AC;
+    --line:#21333B;
+    --accent:#45C2CC;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1317;
+  --surface:#121E24;
+  --ink:#E7EEF1;
+  --muted:#8EA3AC;
+  --line:#21333B;
+  --accent:#45C2CC;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- header ---------- */
+.masthead{padding-block:clamp(2.5rem,7vw,4.5rem) clamp(1.5rem,3.5vw,2.25rem)}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 1rem;
+}
+h1{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(2.4rem,7.5vw,4.25rem);
+  line-height:1.02;
+  letter-spacing:-.025em;
+  margin:0;
+  text-wrap:balance;
+}
+.standfirst{
+  font-size:clamp(1.02rem,2.2vw,1.2rem);
+  max-width:62ch;
+  margin:1.4rem 0 0;
+}
+.contact{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem 1.5rem;
+  margin:1.75rem 0 0;
+  padding:0;
+  list-style:none;
+  font-family:var(--font-mono);
+  font-size:.8rem;
+  color:var(--muted);
+}
+.contact a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.contact a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+nav.jump{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  margin:1.75rem 0 0;
+}
+nav.jump a{
+  font-family:var(--font-mono);
+  font-size:.7rem;
+  letter-spacing:.06em;
+  color:var(--muted);
+  text-decoration:none;
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:.3rem .6rem;
+}
+nav.jump a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- project blocks ---------- */
+.case{
+  padding-block:clamp(2.25rem,5vw,3.5rem);
+  border-top:1px solid var(--line);
+  scroll-margin-top:1.5rem;
+}
+.case-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:1rem 3rem;
+  margin:0 0 2rem;
+}
+@media (min-width:860px){
+  .case-head{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+}
+h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(1.55rem,3.6vw,2.3rem);
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin:0;
+  text-wrap:balance;
+}
+.meta{
+  margin:.9rem 0 0;
+  padding:0;
+  list-style:none;
+  font-family:var(--font-mono);
+  font-size:.74rem;
+  line-height:1.9;
+  color:var(--muted);
+}
+.meta b{
+  color:var(--ink);
+  font-weight:500;
+  display:inline-block;
+  min-width:5.5rem;
+}
+.case-body p{margin:0 0 .85rem;max-width:58ch}
+.case-body p:last-child{margin-bottom:0}
+
+/* ---------- media grids ---------- */
+.band{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:2.25rem 0 .9rem;
+  padding-bottom:.5rem;
+  border-bottom:1px solid var(--line);
+}
+.band:first-of-type{margin-top:0}
+.grid{display:grid;gap:1.25rem}
+.g-flyer{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g-vert{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g-third{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g-half{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g-wide{grid-template-columns:minmax(0,1fr)}
+@media (min-width:720px){.g-wide{max-width:760px}}
+.g-one{grid-template-columns:minmax(0,1fr)}
+@media (min-width:520px){.g-one{max-width:330px}}
+
+figure{margin:0;min-width:0}
+.frame{
+  display:block;
+  width:100%;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--surface);
+  overflow:hidden;
+  cursor:zoom-in;
+  line-height:0;
+}
+.frame img{width:100%;height:auto;display:block;transition:transform .35s ease}
+.frame:hover img{transform:scale(1.015)}
+.frame:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+video{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:#000;
+}
+
+figcaption{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.5rem;
+  margin-top:.65rem;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  line-height:1.5;
+  color:var(--muted);
+}
+.stage{
+  color:var(--accent);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.64rem;
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:.12rem .4rem;
+  white-space:nowrap;
+}
+figcaption span.t{color:var(--ink)}
+
+/* ---------- footer ---------- */
+.colophon{
+  border-top:1px solid var(--line);
+  padding-block:clamp(2rem,4vw,3rem) clamp(2.5rem,6vw,4rem);
+}
+.tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+  margin:.9rem 0 0;
+  padding:0;
+  list-style:none;
+}
+.tools li{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:.22rem .55rem;
+}
+.colophon h3{
+  font-family:var(--font-mono);
+  font-weight:500;
+  font-size:.68rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0;
+}
+.sign{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:1.05rem;
+  margin:2rem 0 0;
+}
+
+/* ---------- lightbox ---------- */
+#lb{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(8,16,20,.94);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:max(1.5rem, env(safe-area-inset-top, 0px)) max(1.5rem, env(safe-area-inset-right, 0px)) max(1.5rem, env(safe-area-inset-bottom, 0px)) max(1.5rem, env(safe-area-inset-left, 0px));
+  cursor:zoom-out;
+}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px}
+#lbclose{
+  position:absolute;
+  top:max(1rem, env(safe-area-inset-top, 0px));
+  right:max(1rem, env(safe-area-inset-right, 0px));
+  background:none;
+  border:1px solid rgba(255,255,255,.35);
+  color:#fff;
+  font-family:var(--font-mono);
+  font-size:.75rem;
+  border-radius:2px;
+  padding:.35rem .7rem;
+  cursor:pointer;
+}
+#lbclose:hover{border-color:#fff}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<style>
+  :root{color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Campaign design, motion &amp; 3D · Grand Cayman</p>
+    <h1>Kemar McKenzie</h1>
+    <p class="standfirst">Campaign graphics, motion and visualisation work. Most of it was produced for the Cayman Pharmacists&rsquo; Association, where I serve on the Public Relations Officers Committee; the rest is my own. Everything below was designed and animated by me.</p>
+    <ul class="contact">
+      <li>kemarmckenzie795@gmail.com</li>
+      <li>345-924-6323</li>
+      <li><a href="https://www.linkedin.com/in/kemar-mckenzie-cpht-680520a1/">LinkedIn</a></li>
+    </ul>
+    <nav class="jump">
+      <a href="#pharmacyweek">Pharmacy Week</a>
+      <a href="#wholeman">The Whole Man</a>
+      <a href="#karaoke">Karaoke Night</a>
+      <a href="#explainers">Island Explainers</a>
+      <a href="#trip">TRIP spec ads</a>
+      <a href="#rxpiry">RXPiry</a>
+      <a href="#matters">Pharmacy Matters</a>
+      <a href="#kenztruct">Kenztruct Visuals</a>
+    </nav>
+  </header>
+
+  <section class="case" id="pharmacyweek">
+    <div class="case-head">
+      <div>
+        <h2>Pharmacy Week 2026</h2>
+        <ul class="meta">
+          <li><b>Client</b> Cayman Pharmacists&rsquo; Association</li>
+          <li><b>Dates</b> 20&ndash;27 September 2026</li>
+          <li><b>Role</b> Design, motion, campaign rollout</li>
+          <li><b>Tools</b> Canva, After Effects, CapCut</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>A week-long programme closing with a one-day CE conference at Hotel Indigo, carrying eight sponsors across four tiers and five featured speakers.</p>
+        <p>I built it as a staged rollout rather than a set of one-off posts: an early save-the-date to hold the audience, a published schedule, a detailed registration piece, short vertical promos cut for social, looping holding cards for the room on conference day, and a sponsor spotlight on the back end. A capsule mascot carries the identity across every format.</p>
+      </div>
+    </div>
+
+    <p class="band">Graphics</p>
+    <div class="grid g-flyer">
+      <figure>
+        <button class="frame" data-full="media/pw-save-the-date.jpg" aria-label="Enlarge: Pharmacy Week save-the-date">
+          <img src="media/pw-save-the-date.jpg" alt="Save-the-date graphic announcing the Cayman Pharmacists' Association annual one-day conference on 27 September 2026." loading="lazy">
+        </button>
+        <figcaption><span class="stage">Announce</span><span class="t">Save the date</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/pw-schedule.jpg" aria-label="Enlarge: Pharmacy Week schedule">
+          <img src="media/pw-schedule.jpg" alt="Week-long Pharmacy Week schedule listing the church service, community outreach, World Pharmacists' Day, wellness event and conference." loading="lazy">
+        </button>
+        <figcaption><span class="stage">Programme</span><span class="t">Week schedule</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/pw-conference.jpg" aria-label="Enlarge: Pharmacy Week conference flyer">
+          <img src="media/pw-conference.jpg" alt="Full conference flyer with theme, date, venue, CE credits, title sponsor, five featured speakers and sponsor tiers." loading="lazy">
+        </button>
+        <figcaption><span class="stage">Register</span><span class="t">Conference flyer</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/pw-sponsors.jpg" aria-label="Enlarge: sponsor spotlight">
+          <img src="media/pw-sponsors.jpg" alt="Sponsor spotlight graphic grouping title, gold, silver, virtual and additional sponsors into tiers." loading="lazy">
+        </button>
+        <figcaption><span class="stage">Credit</span><span class="t">Sponsor spotlight</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="band">Social promos</p>
+    <div class="grid g-vert">
+      <figure>
+        <video controls preload="none" poster="media/poster-pw-promo.jpg" playsinline>
+          <source src="media/pharmacy-week-promo.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">Promote</span><span class="t">Pharmacy Week · 1:00</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" poster="media/poster-reset.jpg" playsinline>
+          <source src="media/pharmacist-reset-promo.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">Promote</span><span class="t">Pharmacist Reset · wellness event · 0:44</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" poster="media/poster-mascot.jpg" playsinline>
+          <source src="media/thank-you-mascot.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">Close</span><span class="t">Thank-you spot · 0:47</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="band">Conference day · holding loops</p>
+    <div class="grid g-third">
+      <figure>
+        <video controls preload="none" poster="media/poster-coffee-break.jpg" playsinline loop>
+          <source src="media/coffee-break.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">In room</span><span class="t">Coffee break</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" poster="media/poster-coffee-break-2.jpg" playsinline loop>
+          <source src="media/coffee-break-2.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">In room</span><span class="t">Coffee break, second card</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" poster="media/poster-lunch-break.jpg" playsinline loop>
+          <source src="media/lunch-break.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">In room</span><span class="t">Lunch break</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="wholeman">
+    <div class="case-head">
+      <div>
+        <h2>The Whole Man</h2>
+        <ul class="meta">
+          <li><b>Client</b> Cayman Pharmacists&rsquo; Association</li>
+          <li><b>Date</b> 29 November 2026</li>
+          <li><b>Role</b> Design, campaign rollout</li>
+          <li><b>Status</b> In progress</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>A CE seminar and AGM on men&rsquo;s health, running at the Hibiscus Lounge. The save-the-date opens the campaign and the rest of the run follows as the programme is confirmed.</p>
+      </div>
+    </div>
+    <div class="grid g-one">
+      <figure>
+        <button class="frame" data-full="media/cpa-whole-man.jpg" aria-label="Enlarge: The Whole Man save-the-date">
+          <img src="media/cpa-whole-man.jpg" alt="Dark navy save-the-date for The Whole Man, a comprehensive approach to men's health, CE and AGM on Sunday 29 November 2026, 1:00 to 4:30 PM at the Hibiscus Lounge, with a suited male figure fading into the background." loading="lazy">
+        </button>
+        <figcaption><span class="stage">Announce</span><span class="t">Save the date</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="karaoke">
+    <div class="case-head">
+      <div>
+        <h2>Karaoke Night</h2>
+        <ul class="meta">
+          <li><b>Client</b> Cayman Pharmacists&rsquo; Association</li>
+          <li><b>Date</b> 16 May 2026</li>
+          <li><b>Role</b> Design, member communications</li>
+          <li><b>Tools</b> Canva, Adobe Express</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>A members&rsquo; social at The Foundry. The brief called for a complete break from the association&rsquo;s clinical blue-and-green house style, so the invitation runs black, gold and red, then resolves back to the house palette for the thank-you.</p>
+      </div>
+    </div>
+    <div class="grid g-flyer">
+      <figure>
+        <button class="frame" data-full="media/karaoke.jpg" aria-label="Enlarge: karaoke night invitation">
+          <img src="media/karaoke.jpg" alt="Karaoke night invitation in black, gold and red, listing The Foundry at Grand Harbour on 16 May 2026." loading="lazy">
+        </button>
+        <figcaption><span class="stage">Invite</span><span class="t">Event graphic</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/karaoke-thanks.jpg" aria-label="Enlarge: karaoke night thank-you">
+          <img src="media/karaoke-thanks.jpg" alt="Thank-you graphic in pale blue and gold with musical notes, addressed to everyone who attended karaoke night." loading="lazy">
+        </button>
+        <figcaption><span class="stage">Close</span><span class="t">Thank-you graphic</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="explainers">
+    <div class="case-head">
+      <div>
+        <h2>Island Explainers</h2>
+        <ul class="meta">
+          <li><b>Context</b> Self-directed</li>
+          <li><b>Format</b> Data-led explainer video</li>
+          <li><b>Role</b> Research, script, design, animation</li>
+          <li><b>Tools</b> After Effects, Blender, Higgsfield AI</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>Two long-form explainers built from research: one a dated history of the Cayman Islands from first sighting, the other a geography and data profile of Jamaica.</p>
+        <p>Both turn source material into something a viewer can follow at pace, which is the same problem as a pitch deck or a market briefing. Maps, data cards, timelines and period imagery are all built to one system per film.</p>
+      </div>
+    </div>
+    <div class="grid g-half">
+      <figure>
+        <video controls preload="none" poster="media/poster-cayman.jpg" playsinline>
+          <source src="media/cayman-explainer.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="t">Cayman Islands · a history · 2:21</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" poster="media/poster-jamaica.jpg" playsinline>
+          <source src="media/jamaica-explainer.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="t">Jamaica · a profile · 1:56</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="trip">
+    <div class="case-head">
+      <div>
+        <h2>TRIP spec ads</h2>
+        <ul class="meta">
+          <li><b>Context</b> Self-initiated. Not commissioned by or affiliated with the brand</li>
+          <li><b>Format</b> Two vertical ads, 0:23 and 0:26</li>
+          <li><b>Role</b> Concept, art direction, animation, edit</li>
+          <li><b>Tools</b> Higgsfield AI, After Effects</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>Two spec ads for the same drink, made to see whether I could hit two different registers with one product.</p>
+        <p>The first is lifestyle. The can sits in a scene, the phone does the work, and the copy lands one word at a time. The second is a product hero, shot in macro with liquid and light doing the selling and nothing else in frame. Same can, same flavour, two completely different arguments for buying it.</p>
+      </div>
+    </div>
+    <div class="grid g-vert">
+      <figure>
+        <video controls preload="none" poster="media/poster-trip-1.jpg" playsinline>
+          <source src="media/trip-ad-1.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">Lifestyle</span><span class="t">0:23</span></figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" poster="media/poster-trip-2.jpg" playsinline>
+          <source src="media/trip-ad-2.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="stage">Product hero</span><span class="t">0:26</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="rxpiry">
+    <div class="case-head">
+      <div>
+        <h2>RXPiry</h2>
+        <ul class="meta">
+          <li><b>Context</b> Own product</li>
+          <li><b>Format</b> Product promo, 2:50</li>
+          <li><b>Role</b> Product, positioning, script, animation</li>
+          <li><b>Tools</b> After Effects, Blender, Higgsfield AI</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>RXPiry is expiry-tracking software for pharmacies. I built it after watching stock get written off on paper-based checks, researched the segment, set the positioning and pricing, then made the film that sells it.</p>
+        <p>The promo opens on the problem rather than the product, which is the decision the whole piece turns on.</p>
+      </div>
+    </div>
+    <div class="grid g-wide">
+      <figure>
+        <video controls preload="none" poster="media/poster-rxpiry.jpg" playsinline>
+          <source src="media/rxpiry-promo.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="t">RXPiry launch promo · 2:50</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="matters">
+    <div class="case-head">
+      <div>
+        <h2>Pharmacy Matters</h2>
+        <ul class="meta">
+          <li><b>Context</b> Hospital competition entry, Doctors Hospital</li>
+          <li><b>Format</b> Illustrated animation, 1:25</li>
+          <li><b>Role</b> Solo &mdash; concept, art direction, animation, edit</li>
+          <li><b>Status</b> Judging in progress</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>An entry for a competition run at Doctors Hospital, where I work as a pharmacy technician. Made solo, on my own time. The subject is continuing professional development, built in an illustrated comic style so that a dry topic carries some momentum.</p>
+      </div>
+    </div>
+    <div class="grid g-wide">
+      <figure>
+        <video controls preload="none" poster="media/poster-matters.jpg" playsinline>
+          <source src="media/pharmacy-matters.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="t">Pharmacy Matters · 1:25</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case" id="kenztruct">
+    <div class="case-head">
+      <div>
+        <h2>Kenztruct Visuals</h2>
+        <ul class="meta">
+          <li><b>Context</b> Own practice</li>
+          <li><b>Format</b> 3D fit-out visualisation</li>
+          <li><b>Role</b> Modelling, materials, lighting, render</li>
+          <li><b>Tools</b> Blender</li>
+        </ul>
+      </div>
+      <div class="case-body">
+        <p>A full dispensary modelled to scale so a fit-out can be walked through and signed off before anything is built. Unit drawings carry real dimensions; the interior views show how the space works once the casework is in.</p>
+      </div>
+    </div>
+
+    <p class="band">Specification</p>
+    <div class="grid g-half">
+      <figure>
+        <button class="frame" data-full="media/kz-shelf-dims.jpg" aria-label="Enlarge: L-shaped shelf unit, dimensioned three-quarter view">
+          <img src="media/kz-shelf-dims.jpg" alt="Three-quarter render of an L-shaped blue and white pharmacy shelf unit with dimension callouts of 18, 18, 36, 44 and 30 inches." loading="lazy">
+        </button>
+        <figcaption><span class="t">L-shaped shelf unit · dimensioned</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/kz-shelf-elevation.jpg" aria-label="Enlarge: L-shaped shelf unit elevation">
+          <img src="media/kz-shelf-elevation.jpg" alt="Front elevation of the same shelf unit, dimensioned at 72 inches wide, 44 inches high with kick plate and 17 inches deep." loading="lazy">
+        </button>
+        <figcaption><span class="t">Elevation · 72&Prime; × 44&Prime; × 17&Prime;</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="band">Fit-out visualisation</p>
+    <div class="grid g-half">
+      <figure>
+        <button class="frame" data-full="media/kz-plan.jpg" aria-label="Enlarge: cutaway plan view">
+          <img src="media/kz-plan.jpg" alt="Cutaway overhead view of the whole pharmacy showing the dispensary, counters, shelving runs and adjoining rooms." loading="lazy">
+        </button>
+        <figcaption><span class="t">Cutaway plan</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/kz-dispensary.jpg" aria-label="Enlarge: dispensary view">
+          <img src="media/kz-dispensary.jpg" alt="Dispensary interior looking down the room, with shelving racks on both sides and a central island counter with monitors." loading="lazy">
+        </button>
+        <figcaption><span class="t">Dispensary</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/kz-island.jpg" aria-label="Enlarge: island counter and shelving">
+          <img src="media/kz-island.jpg" alt="Island counter with raised glass shelving, facing banks of white picking shelves and a printer station." loading="lazy">
+        </button>
+        <figcaption><span class="t">Island counter</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/kz-counter.jpg" aria-label="Enlarge: drawer bank and counter run">
+          <img src="media/kz-counter.jpg" alt="Long counter run with blue drawer banks, divided inserts and open marble-topped shelving." loading="lazy">
+        </button>
+        <figcaption><span class="t">Counter run</span></figcaption>
+      </figure>
+      <figure>
+        <button class="frame" data-full="media/kz-prep.jpg" aria-label="Enlarge: prep bay with sink and storage">
+          <img src="media/kz-prep.jpg" alt="Prep bay with a sink set into marble counter, blue cabinetry above and below, and tall divided picking racks either side." loading="lazy">
+        </button>
+        <figcaption><span class="t">Prep bay</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <h3>Tools</h3>
+    <ul class="tools">
+      <li>Canva</li>
+      <li>Adobe Express</li>
+      <li>After Effects</li>
+      <li>Blender</li>
+      <li>CapCut</li>
+      <li>Higgsfield AI</li>
+    </ul>
+    <p class="sign">Kemar McKenzie · Grand Cayman</p>
+  </footer>
+
+</div>
+
+<div id="lb" hidden>
+  <button id="lbclose" type="button">Close (Esc)</button>
+  <img id="lbimg" alt="">
+</div>
+
+<script>
+(function(){
+  var lb = document.getElementById('lb');
+  var lbimg = document.getElementById('lbimg');
+  var closeBtn = document.getElementById('lbclose');
+  var lastFocus = null;
+
+  function open(src, alt){
+    lbimg.src = src;
+    lbimg.alt = alt || '';
+    lb.hidden = false;
+    closeBtn.focus();
+  }
+  function close(){
+    lb.hidden = true;
+    lbimg.src = '';
+    if (lastFocus) { lastFocus.focus(); }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.frame'), function(btn){
+    btn.addEventListener('click', function(){
+      lastFocus = btn;
+      var img = btn.querySelector('img');
+      open(btn.getAttribute('data-full'), img ? img.alt : '');
+    });
+  });
+
+  lb.addEventListener('click', function(e){
+    if (e.target === lb || e.target === closeBtn || e.target === lbimg) { close(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !lb.hidden) { close(); }
+  });
+
+  // One video at a time.
+  var vids = document.querySelectorAll('video');
+  Array.prototype.forEach.call(vids, function(v){
+    v.addEventListener('play', function(){
+      Array.prototype.forEach.call(vids, function(o){ if (o !== v) { o.pause(); } });
+    });
+  });
+})();
+</script>
+</body>
+</html>
